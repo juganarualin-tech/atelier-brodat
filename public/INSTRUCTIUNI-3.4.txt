@@ -1,0 +1,8 @@
+ATELIER BRODAT 3.4 – FOTOGRAFII CATALOG
+
+Arhiva conține conținutul folderului public, NU folderul public. Încarcă fișierele direct în public în GitHub.
+Render: Settings > Build & Deploy > Build Command: node public/import-fotografii.cjs
+Publish Directory: public. Manual Deploy > Deploy latest commit dacă este necesar.
+Scriptul încearcă să descarce 11 imagini din exportul WooCommerce. Verifică logul FOTOGRAFII LOCALE: 11/11. Dacă nu reușește, site-ul încearcă temporar încărcarea direct din sursa veche; macheta rămâne dacă nici aceasta nu răspunde. Fotografiile efective nu sunt incluse în arhivă, deoarece accesul la ele este blocat în mediul de lucru.
+IMPORTANT: Render nu salvează în GitHub fișierele generate la build. Înainte de mutarea domeniului, salvează cele 11 fotografii în public/assets/catalog-foto în GitHub, cu numele din SURSE.json. Poți folosi scriptul PowerShell separat sau le poți descărca manual din adresele din manifest. Odată salvate local, importul nu mai contactează vechiul site pentru acele fișiere.
+Fotografiile sunt reprezentative, nu garanții de stoc sau de produs final. Configuratorul rămâne vectorial pentru a permite schimbarea culorii, poziției textului și logo-ului. Cererile de ofertă nu sunt trimise automat.

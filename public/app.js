@@ -12,6 +12,7 @@ const categories=[
 {id:'bag',name:'Sacoșă',desc:'Textile promoționale pentru proiecte de zi cu zi.',color:'#f1e7d7',fabric:'#b39a69'},
 {id:'towel',name:'Prosop',desc:'Accesorii textile cu nume sau logo brodat.',color:'#f6efe0',fabric:'#e2ded6',only:true}
 ];
+const catalogPhotos={"tee":{"label":"Tricou clasic","url":"https://atelierbrodat.ro/wp-content/uploads/2026/09/d6630269-b504-4276-830a-96d3d7edb97e_removalai_preview.png","file":"assets/catalog-foto/tee.png"},"polo":{"label":"Tricou polo","url":"https://atelierbrodat.ro/wp-content/uploads/2026/09/ea01fad9-5242-49dd-911a-068b26114786_removalai_preview.png","file":"assets/catalog-foto/polo.png"},"hoodie":{"label":"Hanorac","url":"https://atelierbrodat.ro/wp-content/uploads/2026/10/55cae55f-18d4-4bec-ba3a-bd3e5403de98_removalai_preview.png","file":"assets/catalog-foto/hoodie.png"},"shirt":{"label":"Cămașă","url":"https://atelierbrodat.ro/wp-content/uploads/2026/07/style-1.png","file":"assets/catalog-foto/shirt.png"},"sweater":{"label":"Pulover","url":"https://atelierbrodat.ro/wp-content/uploads/2026/10/dfa048a5-326a-4457-95e2-277fd05bc942_removalai_preview.png","file":"assets/catalog-foto/sweater.png"},"jacket":{"label":"Jachetă","url":"https://atelierbrodat.ro/wp-content/uploads/2026/11/7310bf07-3cda-4fdf-9085-f2eedd815024_removalai_preview.png","file":"assets/catalog-foto/jacket.png"},"vest":{"label":"Vestă","url":"https://atelierbrodat.ro/wp-content/uploads/2026/11/8d8d2f94-3681-449e-a1e8-588c2fe2c66b_removalai_preview.png","file":"assets/catalog-foto/vest.png"},"cap":{"label":"Șapcă","url":"https://atelierbrodat.ro/wp-content/uploads/2026/07/New-Project-7-1.png","file":"assets/catalog-foto/cap.png"},"patch":{"label":"Ecuson","url":"https://atelierbrodat.ro/wp-content/uploads/2026/07/New-Project-1-3.png","file":"assets/catalog-foto/patch.png"},"bag":{"label":"Sacoșă","url":"https://atelierbrodat.ro/wp-content/uploads/2026/07/carry-1.png","file":"assets/catalog-foto/bag.png"},"towel":{"label":"Prosop","url":"https://atelierbrodat.ro/wp-content/uploads/2026/07/New-Project-2-4.png","file":"assets/catalog-foto/towel.png"}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function shape(type,c){const outline='stroke="#1d2926" stroke-opacity=".35" stroke-width="1.5" stroke-linejoin="round"'; const p=(d,f=c,extra='')=>`<path d="${d}" fill="${f}" ${outline} ${extra}/>`;const line=(d)=>`<path d="${d}" fill="none" stroke="#1d2926" stroke-opacity=".26" stroke-width="1.5"/>`;let a='';
@@ -23,6 +24,17 @@ else {let long=['hoodie','shirt','sweater','jacket'].includes(type),vest=type===
 return a;}
 let favorites=new Set();try{const f=JSON.parse(localStorage.getItem('ab-favorites')||'[]');if(Array.isArray(f))favorites=new Set(f.filter(x=>categories.some(c=>c.id===x)));}catch{}let filter=document.body.dataset.page==='favorite'?'Favorite':document.body.dataset.page==='broderie'?'Broderie':document.body.dataset.page==='serigrafie'?'Serigrafie':(['Broderie','Serigrafie'].includes(new URLSearchParams(location.search).get('tehnica'))?new URLSearchParams(location.search).get('tehnica'):'Toate');
 function selectFilter(v){filter=v;$$('.filter').forEach(b=>{b.classList.toggle('active',b.dataset.filter===v);b.setAttribute('aria-pressed',String(b.dataset.filter===v))});render();}
+function hydrateCatalogPhotos(root){
+ root.querySelectorAll('[data-photo]').forEach(media=>{
+  const item=catalogPhotos[media.dataset.photo]; if(!item||media.querySelector('img'))return;
+  const img=document.createElement('img');img.className='catalog-photo';img.alt='Fotografie reprezentativă: '+item.label;
+  img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  let remote=false;
+  img.addEventListener('load',()=>{media.classList.add('photo-loaded');const caption=media.querySelector('.model-caption');if(caption)caption.textContent='Fotografie reprezentativă';});
+  img.addEventListener('error',()=>{if(!remote){remote=true;img.src=item.url;}else{img.remove();media.classList.remove('photo-loaded');const caption=media.querySelector('.model-caption');if(caption)caption.textContent='Machetă orientativă';}});
+  media.prepend(img);img.src=item.file;
+ });
+}
 function render(){
  const root=$('#products');if(!root)return;
  const q=normalize($('#search')?.value.trim()||'');
@@ -30,8 +42,9 @@ function render(){
  if($('#count'))$('#count').textContent=`${list.length} ${list.length===1?'tip de produs':'tipuri de produse'} · personalizare la comandă`;
  root.innerHTML=list.length?list.map(c=>{
  const params=new URLSearchParams({model:c.id});if(['Broderie','Serigrafie'].includes(filter))params.set('tehnica',filter);
- return `<article class="real-card studio-model single-model" data-model="${c.id}"><a class="model-link" href="personalizare.html?${params}" aria-label="Personalizează: ${c.name}"><div class="real-media generic-model"><svg viewBox="0 0 360 330" aria-hidden="true"><ellipse cx="180" cy="306" rx="103" ry="10" fill="#241c12" opacity=".08"/>${shape(c.id,c.fabric)}</svg><small class="model-caption">Machetă orientativă</small></div><div class="real-card-body"><span class="tags">${c.only?'BRODERIE':'BRODERIE · SERIGRAFIE'}</span><h3>${c.name}</h3><span class="model-cta">Personalizează →</span></div></a><button type="button" class="fav" data-fav="${c.id}" aria-label="Favorite: ${c.name}" aria-pressed="${favorites.has(c.id)}">${favorites.has(c.id)?'♥':'♡'}</button></article>`;
+ return `<article class="real-card studio-model single-model" data-model="${c.id}"><a class="model-link" href="personalizare.html?${params}" aria-label="Personalizează: ${c.name}"><div class="real-media generic-model photo-model" data-photo="${c.id}"><svg viewBox="0 0 360 330" aria-hidden="true"><ellipse cx="180" cy="306" rx="103" ry="10" fill="#241c12" opacity=".08"/>${shape(c.id,c.fabric)}</svg><small class="model-caption">Machetă orientativă</small></div><div class="real-card-body"><span class="tags">${c.only?'BRODERIE':'BRODERIE · SERIGRAFIE'}</span><h3>${c.name}</h3><span class="model-cta">Personalizează →</span></div></a><button type="button" class="fav" data-fav="${c.id}" aria-label="Favorite: ${c.name}" aria-pressed="${favorites.has(c.id)}">${favorites.has(c.id)?'♥':'♡'}</button></article>`;
  }).join(''):'<p class="empty">Niciun produs nu corespunde căutării.</p>';
+ hydrateCatalogPhotos(root);
 }
 $$('.filter').forEach(b=>b.addEventListener('click',()=>selectFilter(b.dataset.filter)));$('#search')?.addEventListener('input',render);$$('[data-nav]').forEach(a=>a.addEventListener('click',()=>{selectFilter(a.dataset.nav);$('#search').value='';render();}));
 if($('#quoteProduct'))$('#quoteProduct').innerHTML='<option value="">Alege produsul</option>'+categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')+'<option value="other">Alt produs / mai multe produse</option>';

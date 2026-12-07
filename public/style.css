@@ -100,3 +100,10 @@ body{background:linear-gradient(180deg,#fff 0%,#fffbf3 760px,#fffbf3 100%)}
 .model-link:focus-visible,.single-model .fav:focus-visible{outline:3px solid #94600e;outline-offset:-3px}
 @media(max-width:1000px){.model-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.single-model .real-card-body{padding:9px}.model-cta{font-size:11px}.single-model .model-caption{font-size:8px;left:5px;bottom:5px}}
+
+/* 3.4: fotografii de catalog, chenare uniforme */
+.photo-model{position:relative;display:grid;place-items:center;overflow:hidden;background:#fff!important;isolation:isolate;}
+.photo-model .catalog-photo{position:absolute;inset:0;width:100%;height:100%;padding:11% 11% 14%;object-fit:contain;object-position:50% 50%;background:#fff;box-sizing:border-box;opacity:0;}
+.photo-model.photo-loaded .catalog-photo{opacity:1;}
+.photo-model.photo-loaded svg{visibility:hidden;}
+.photo-model .model-caption{z-index:1;}
