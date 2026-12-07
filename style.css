@@ -86,3 +86,17 @@ body{background:linear-gradient(180deg,#fff 0%,#fffbf3 760px,#fffbf3 100%)}
 .clear-logo,#removeQuoteLogo{align-self:flex-start;border:0;background:transparent;cursor:pointer;color:#81500c;text-decoration:underline;font:inherit;font-size:12px}
 .studio-controls .actions{flex-wrap:wrap}.studio-controls .btn{flex:1 1 190px}.studio-controls{min-width:0}
 @media(max-width:400px){.config-pair{grid-template-columns:1fr}.studio-controls{padding:15px}.swatches{gap:9px}}
+
+/* 3.2 — one consistent generic product per type, across all catalog views */
+.model-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.single-model{position:relative;min-width:0;box-shadow:0 6px 20px #624a2a0a;transition:box-shadow .2s,transform .2s}
+.single-model:hover{transform:translateY(-3px);box-shadow:0 10px 24px #624a2a18}
+.model-link{display:flex;flex-direction:column;flex:1;text-decoration:none;color:inherit;min-width:0}
+.single-model .generic-model{background:#fff}
+.single-model .real-card-body{display:grid;grid-template-rows:1.4em 2.6em 2.8em;gap:6px;flex:1;padding:13px}
+.single-model .real-card-body h3{margin:0;align-self:start;line-height:1.3}
+.single-model .fav{z-index:2;top:10px;right:10px}
+.model-cta{display:grid;place-items:center;background:linear-gradient(110deg,#f6d87e,#d5a038);color:#211b13;font-weight:750;border-radius:8px;font-size:13px;text-align:center;padding:5px}
+.model-link:focus-visible,.single-model .fav:focus-visible{outline:3px solid #94600e;outline-offset:-3px}
+@media(max-width:1000px){.model-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.single-model .real-card-body{padding:9px}.model-cta{font-size:11px}.single-model .model-caption{font-size:8px;left:5px;bottom:5px}}
