@@ -1,30 +1,17 @@
-# Atelier Brodat 2.8 – Site independent, cu pagini proprii
+# Atelier Brodat 3.1 — Studio de personalizare
 
-Versiune statică pentru solicitări de ofertă. Logo original și designul auriu, negru și alb cald. Toate paginile sunt locale, fără redirecționări către vechiul magazin și fără API-uri sau imagini încărcate de pe acesta.
+Site static independent, cu identitate Gold Signature, logo original, video local, 15 pagini HTML și 11 tipuri generice de textile. Nu folosește catalogul comercial WooCommerce și nu trimite vizitatorul către magazinul vechi. Produsele sunt machete SVG orientative, nu fotografii sau garanții de stoc. Materialele, mărimile și culorile sunt preferințe pentru ofertare, supuse confirmării atelierului.
 
-## Pagini
-15 fișiere HTML: Acasă, Broderie, Serigrafie, Produse, Categorie (11 categorii prin parametru `id`), Produs (detalii prin parametrii `categorie` și `id`), Pentru firme, Personalizare, Cere ofertă, Contact, Despre noi, Favorite, Livrare și retur, Termeni și condiții, Confidențialitate/GDPR. Categoriile și produsele se deschid în pagini proprii; linkurile din meniu și subsol sunt interne. Contactul prin telefon, e-mail, WhatsApp și hartă rămâne disponibil; WhatsApp nu a fost verificat. Formularele pregătesc un e-mail, nu îl trimit automat. Favoritele și machetele sunt locale în browser.
+## Publicare în proiectul existent
+1. Extrage arhiva. Încarcă fișierele din rădăcină și folderul `public` cu structura păstrată în GitHub (`juganarualin-tech/atelier-brodat`). Înlocuiește fișierele existente. `public/assets/products.json` este gol intenționat; catalogul vechi nu mai este utilizat.
+2. Commit changes. Render Static Site: branch `main`, Root Directory gol, Build Command `echo "Static website ready"`, Publish Directory `public`.
+3. Verifică noua versiune pe adresa Render și folosește Ctrl+F5 dacă browserul păstrează resurse vechi. Nu modifica domeniul original înainte de validare.
 
-## Fotografii
-În `public/assets/atelier/` se află 5 imagini decupate din captura paginii originale furnizată de proprietar. Imaginea de serigrafie din captura inițială (796 × 500 px) înlocuiește fotografia stock; apare pe pagina Serigrafie și în prezentarea serviciilor. Celelalte imagini (300 × 164 px) sunt fragmente din galeria vizibilă în captură. Nu sunt fișierele originale la rezoluție completă. Pot fi înlocuite cu fotografiile originale din backup, păstrând numele fișierelor WebP. Nu există dependență de CDN-ul extern sau vechiul server pentru fotografii.
+## Configurator
+Alege tipul, culoarea (inclusiv personalizată), materialul, mărimea/dimensiunea, tehnica, cantitatea, poziția și textul. Logo PNG/JPG/WebP de maximum 5 MB poate fi previzualizat și inclus în macheta SVG. Pozițiile spate/verso sunt doar schematic reprezentate, nu simulări ale părții din spate. Nu se calculează prețuri automate.
 
-## Catalog real și import
-Momentan 36 de modele confirmate din trei categorii, fără fotografii individuale recuperate. Celelalte 8 categorii sunt navigabile și oferă solicitare de ofertă până la import. Nu sunt inventate produse, prețuri, stocuri sau fotografii asociate unor modele. Imaginile de categorie sunt ilustrații marcate, până când există fotografii locale.
-1. În WooCommerce: Produse → Toate produsele → Export. Exportă numai datele publice ale produselor (ID, Nume, Tip, Publicat, Vizibilitate, Categorii, Imagini, SKU, descriere); fără clienți, comenzi, parole, chei API sau metadate private.
-2. Copiază folderul `wp-content/uploads` din backup/managerul de fișiere, păstrând structura directoarelor. Nu publica backup-ul sau CSV-ul brut în GitHub.
-3. Cu Python 3 și Pillow (`python -m pip install Pillow`), rulează din rădăcina proiectului: `python tools/import_catalog.py export.csv /cale/catre/uploads`. Importul creează `public/assets/products.json` și copii WebP în `public/assets/catalog/`. Verifică raportul pentru categorii nemapate și imagini lipsă. Scriptul nu accesează rețeaua și nu scrie în magazinul vechi.
-4. Încarcă numai fișierele publice rezultate. Verifică datele și drepturile de utilizare înainte de publicare. Pentru imagini mari, verifică dimensiunea totală a repository-ului.
+## Cereri de ofertă și fișiere
+Site-ul nu include server de recepție a fișierelor sau de trimitere a e-mailurilor. Logo-ul rămâne în browser; la continuarea către ofertă se încearcă transferul local prin IndexedDB, iar detaliile prin sessionStorage. Dacă stocarea locală este blocată, selectează din nou fișierul în formular. În ofertă se pot selecta și PDF-uri (fără previzualizare). Atașamentul poate fi eliminat. Fișierul .eml descărcabil include cererea și atașamentul; deschiderea ca mesaj editabil depinde de clientul de e-mail. Alternativ, folosește butonul pentru e-mail și atașează fișierul manual. Nicio cerere nu este transmisă automat. Nu include date sensibile în fișiere; pentru ștergerea stocării locale, folosește butonul de eliminare sau setările browserului.
 
-## Actualizare GitHub + Render
-În repository-ul existent `atelier-brodat`, Add file → Upload files. Trage `public`, `tools`, `README.md`, `render.yaml` la rădăcină (nu arhiva ZIP). Commit. Nu crea alt serviciu. Render Static Site: branch main, Root Directory gol, Build Command `echo "Static website ready"`, Publish Directory `public`. Auto-Deploy sau Manual Deploy → Deploy latest commit. Nu schimba încă DNS-ul.
-
-## Verificări
-Sintaxa JS, existența destinațiilor linkurilor locale și a resurselor, lipsa linkurilor către vechiul domeniu și a imaginilor externe au fost verificate. Teste Chromium pe 1440 și 390 px cu fișiere HTML/CSS/JS încărcate direct în browser, datele catalogului local furnizate în test și navigarea simulată: 36 de modele, 11 categorii, căutare, detalii, formular precompletat, simulator, imagini locale, filtru serigrafie. Navigarea HTTP completă nu a putut fi testată din cauza restricțiilor mediului. Verifică pe Render după actualizare.
-
-## Înainte de înlocuirea domeniului
-Acesta nu este încă magazin cu coș, conturi, plăți și administrare comenzi; nu sunt implementate variante, stocuri sau sincronizare. Este un catalog de ofertare. Paginile Termeni și GDPR sunt explicit preliminare, iar Livrare și retur sintetizează condițiile publice existente și necesită aprobare. Completează catalogul și fotografiile, validează politicile juridice, integrează fluxul comercial dacă este necesar, pregătește SEO și redirecționări 301 interne pentru vechile URL-uri, testează domeniul și păstrează backup-ul integral. Nu publica date private.
-
-## Video homepage – Gold Signature
-Videoclipul furnizat de proprietar este inclus local în `public/assets/video/broderie.mp4`, optimizat H.264 / faststart, fără audio (sursa nu are pistă audio). Coperta este un cadru din video. Redarea pornește automat fără sunet dacă browserul permite și utilizatorul nu preferă mișcare redusă; există controale native pentru pauză și redare. Nu depinde de YouTube sau de site-ul vechi. Paleta interfeței este auriu, negru și alb cald; culorile produselor reale și ale fotografiilor nu sunt alterate.
-
-Verificare 2.8: sintaxa JavaScript, destinațiile locale din cele 15 pagini HTML, redarea videoclipului (19,69 s) și afișarea homepage-ului cu cele 11 categorii pe 1440 și 390 px au fost verificate în Chromium folosind resurse încorporate și catalog local simulat. Nu s-au observat erori JavaScript sau depășiri orizontale. Testul HTTP complet a fost blocat de mediul de testare. Verifică redarea video după deploy.
+## Teste
+Sintaxă JavaScript verificată cu Node. În Chromium, folosind paginile și scripturile injectate local (navigarea HTTP blocată de mediu), s-au verificat cele 11 carduri, alegerea produsului/materialului/mărimii, afișarea logo-ului, lățimea pe mobil și descărcarea EML cu atașament identic binar. Transferul între pagini prin IndexedDB și publicarea HTTP necesită testare pe Render.
