@@ -1,1 +1,188 @@
-{}
+{
+  "tee": [
+    {
+      "id": "tee-1",
+      "name": "Tricou copii personalizat",
+      "images": []
+    },
+    {
+      "id": "tee-2",
+      "name": "Tricou barbati IMPERIAL",
+      "images": []
+    },
+    {
+      "id": "tee-3",
+      "name": "Tricou barbati LUANDA",
+      "images": []
+    },
+    {
+      "id": "tee-4",
+      "name": "Tricou dama IMPERIAL",
+      "images": []
+    },
+    {
+      "id": "tee-5",
+      "name": "Tricou dama NANAIMO",
+      "images": []
+    },
+    {
+      "id": "tee-6",
+      "name": "Tricou dama PIONEER",
+      "images": []
+    },
+    {
+      "id": "tee-7",
+      "name": "Ticou copii SUNSET",
+      "images": []
+    },
+    {
+      "id": "tee-8",
+      "name": "Tricou barbati MILLENIUM",
+      "images": []
+    },
+    {
+      "id": "tee-9",
+      "name": "Tricou barbati NANAIMO",
+      "images": []
+    },
+    {
+      "id": "tee-10",
+      "name": "Tricou barbati FUNKY",
+      "images": []
+    },
+    {
+      "id": "tee-11",
+      "name": "Tricou barbati PIONEER",
+      "images": []
+    },
+    {
+      "id": "tee-12",
+      "name": "Tricou barbati REGENT FIT",
+      "images": []
+    }
+  ],
+  "polo": [
+    {
+      "id": "polo-1",
+      "name": "Tricou dama polo Fit Premium",
+      "images": []
+    },
+    {
+      "id": "polo-2",
+      "name": "Tricou polo barbati ADAM",
+      "images": []
+    },
+    {
+      "id": "polo-3",
+      "name": "Tricou polo barbati CALGARY",
+      "images": []
+    },
+    {
+      "id": "polo-4",
+      "name": "Tricou polo barbati MONACO",
+      "images": []
+    },
+    {
+      "id": "polo-5",
+      "name": "Tricou polo barbati PASADENA",
+      "images": []
+    },
+    {
+      "id": "polo-6",
+      "name": "Tricou polo barbati PERFECT MEN",
+      "images": []
+    },
+    {
+      "id": "polo-7",
+      "name": "Tricou polo barbati PERFORMER",
+      "images": []
+    },
+    {
+      "id": "polo-8",
+      "name": "Tricou polo barbati PHOENIX MEN",
+      "images": []
+    },
+    {
+      "id": "polo-9",
+      "name": "Tricou polo barbati PLANET",
+      "images": []
+    },
+    {
+      "id": "polo-10",
+      "name": "Tricou polo barbati SPRING II",
+      "images": []
+    },
+    {
+      "id": "polo-11",
+      "name": "Tricou polo barbati SUMMER",
+      "images": []
+    },
+    {
+      "id": "polo-12",
+      "name": "Tricou polo copii VENICE",
+      "images": []
+    }
+  ],
+  "sweater": [
+    {
+      "id": "sweater-1",
+      "name": "Pulover barbati BUSINESS",
+      "images": []
+    },
+    {
+      "id": "sweater-2",
+      "name": "Pulover unisex CREW",
+      "images": []
+    },
+    {
+      "id": "sweater-3",
+      "name": "Pulover unisex DELTA",
+      "images": []
+    },
+    {
+      "id": "sweater-4",
+      "name": "Pulover dama BUSINESS",
+      "images": []
+    },
+    {
+      "id": "sweater-5",
+      "name": "Pulover unisex RAGLAN",
+      "images": []
+    },
+    {
+      "id": "sweater-6",
+      "name": "Pulover unisex SET-IN",
+      "images": []
+    },
+    {
+      "id": "sweater-7",
+      "name": "Pulover unisex SPACE",
+      "images": []
+    },
+    {
+      "id": "sweater-8",
+      "name": "Pulover unisex COMET",
+      "images": []
+    },
+    {
+      "id": "sweater-9",
+      "name": "Pulover unisex NEW ORLEANS",
+      "images": []
+    },
+    {
+      "id": "sweater-10",
+      "name": "Pulover barbati SPIDER",
+      "images": []
+    },
+    {
+      "id": "sweater-11",
+      "name": "Pulover unisex NEW SUPREME",
+      "images": []
+    },
+    {
+      "id": "sweater-12",
+      "name": "Pulover unisex ORLANDO",
+      "images": []
+    }
+  ]
+}
