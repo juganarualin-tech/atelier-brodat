@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: atelier-brodat-preview
+    runtime: static
+    buildCommand: echo "Static website ready"
+    staticPublishPath: ./public
