@@ -367,3 +367,11 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
  background:repeating-linear-gradient(to right,#c99845 0 9px,transparent 9px 17px)}
 #despre-atelier h2::after,#faq h2::after{margin-left:auto;margin-right:auto}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.stitch-thread{display:none}}
+
+/* Ață mai vizibilă */
+.stitch-thread{left:20px;width:5px;z-index:30;opacity:1;
+ background:repeating-linear-gradient(to bottom,#b98120 0 11px,transparent 11px 20px);
+ filter:drop-shadow(0 0 4px #c99845aa)}
+.stitch-needle{width:17px;height:17px;background:radial-gradient(circle at 35% 35%,#ffe9a8,#c99845 60%,#976415);
+ box-shadow:0 0 0 4px #f3ca6777,0 2px 8px #97641566}
+@media(max-width:900px){.stitch-thread{left:8px;width:4px;opacity:.95}}
