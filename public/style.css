@@ -379,3 +379,6 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 /* Animații eliminate la cererea proprietarului */
 .stitch-thread{display:none!important}
 .reveal{opacity:1!important;transform:none!important;transition:none!important}
+
+/* Fără liniuțe punctate sub titluri */
+.section-head h2::after,.text-block h2::after{display:none!important;content:none!important}
