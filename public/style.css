@@ -387,3 +387,11 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .business-list article{align-items:center!important}
 .business-list article>span{align-self:center;line-height:1}
 .business-list article>div{align-self:center}
+
+/* Aliniere fixă 01–03: aceeași coloană pentru numere și titluri */
+.business-list article{display:grid!important;grid-template-columns:64px minmax(0,460px);
+ justify-content:center;align-items:center;column-gap:28px;text-align:left}
+.business-list article>span{text-align:right;align-self:center}
+.business-list article>div{text-align:left;align-self:center}
+.business-list article p{margin-left:0}
+@media(max-width:640px){.business-list article{grid-template-columns:48px minmax(0,1fr);column-gap:16px}}
