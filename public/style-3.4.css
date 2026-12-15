@@ -107,3 +107,14 @@ body{background:linear-gradient(180deg,#fff 0%,#fffbf3 760px,#fffbf3 100%)}
 .photo-model.photo-loaded .catalog-photo{opacity:1;}
 .photo-model.photo-loaded svg{visibility:hidden;}
 .photo-model .model-caption{z-index:1;}
+
+/* Texte pagini + contor favorite (v3.4) */
+.text-block{max-width:920px;line-height:1.75}
+.text-block h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin:34px 0 14px;color:var(--ink,#211b13)}
+.text-block h2:first-of-type{margin-top:10px}
+.text-block p{color:var(--muted)}
+.text-block .lead{color:var(--muted)}
+.text-block .steps{margin-bottom:10px}
+.policy ul{padding-left:20px}
+.fav-count[hidden]{display:none}
+.fav-count{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:#c18a2a;color:#fff;font-size:11px;font-weight:800;text-align:center;vertical-align:2px}
