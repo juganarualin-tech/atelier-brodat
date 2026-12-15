@@ -60,6 +60,7 @@ const manifest={
   }
 };
 const png=b=>b.length>32&&b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
+const imagineValida=b=>b.length>1024&&(png(b)||(b[0]===255&&b[1]===216&&b[2]===255)||(b.subarray(0,4).toString()==='RIFF'&&b.subarray(8,12).toString()==='WEBP')||b.subarray(0,6).toString().startsWith('GIF8'));
 async function one(id,item){
  const dest=path.join(root,item.file);try{if(png(await fs.readFile(dest))){console.log('LOCAL OK: '+id);return true;}}catch{}
  try{
@@ -70,19 +71,19 @@ async function one(id,item){
   {'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15','Accept':'image/png,image/*;q=0.8','Referer':'https://atelierbrodat.ro/'}
  ];
  let r=null,lastError=null;
- for(let i=0;i<attempts.length;i++){
+ for(let i=0;i<attempts.length*2;i++){
   try{
-   const candidate=await fetch(url,{signal:AbortSignal.timeout(30000),headers:attempts[i],redirect:'follow'});
+   const candidate=await fetch(url,{signal:AbortSignal.timeout(30000),headers:attempts[i%attempts.length],redirect:'follow'});
    if(candidate.ok){r=candidate;break;}
    lastError=Error('HTTP '+candidate.status);
    try{await candidate.body?.cancel();}catch{}
   }catch(e){lastError=e;}
-  if(i<attempts.length-1)await new Promise(resolve=>setTimeout(resolve,1500*(i+1)));
+  if(i<attempts.length*2-1)await new Promise(resolve=>setTimeout(resolve,2000*(i+1)));
  }
  if(!r)throw lastError||Error('Descărcare eșuată');
  const end=new URL(r.url);if(end.hostname!==url.hostname)throw Error('Redirecționare externă');
- const b=Buffer.from(await r.arrayBuffer());if(!png(b)||b.length>15*1024*1024)throw Error('Imagine PNG invalidă sau prea mare');
+ const b=Buffer.from(await r.arrayBuffer());if(!imagineValida(b)||b.length>15*1024*1024)throw Error('Imagine invalidă sau prea mare ('+(r.headers.get('content-type')||'tip necunoscut')+', '+b.length+' octeți)');
  await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,b);console.log('DESCĂRCAT: '+id);return true;
  }catch(e){console.warn('INDISPONIBIL: '+id+' — '+e.message);return false;}
 }
-(async()=>{let entries=Object.entries(manifest),results=[];for(let i=0;i<entries.length;i+=4)results.push(...await Promise.all(entries.slice(i,i+4).map(([id,item])=>one(id,item))));let n=results.filter(Boolean).length;console.log(`FOTOGRAFII LOCALE: ${n}/${entries.length}.`);if(n!==entries.length)console.warn('Unele fotografii nu au putut fi importate; interfața încearcă temporar sursa originală și apoi macheta de rezervă.');})();
+(async()=>{let entries=Object.entries(manifest),results=[];for(const [id,item] of entries)results.push(await one(id,item));let n=results.filter(Boolean).length;console.log(`FOTOGRAFII LOCALE: ${n}/${entries.length}.`);if(n!==entries.length)console.warn('Unele fotografii nu au putut fi importate; interfața încearcă temporar sursa originală și apoi macheta de rezervă.');})();
