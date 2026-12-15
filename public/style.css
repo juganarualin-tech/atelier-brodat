@@ -382,3 +382,8 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 
 /* Fără liniuțe punctate sub titluri */
 .section-head h2::after,.text-block h2::after{display:none!important;content:none!important}
+
+/* Rândurile 01–03 centrate și pe verticală */
+.business-list article{align-items:center!important}
+.business-list article>span{align-self:center;line-height:1}
+.business-list article>div{align-self:center}
