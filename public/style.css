@@ -308,3 +308,8 @@ body[data-page=despre] .atelier-gallery{max-width:1100px;margin:44px auto 0}
 .service-figure img{object-fit:contain;object-position:center}
 body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;background:#faf8f5}
 @media(max-width:640px){.atelier-gallery img{height:200px}}
+
+/* Previzualizare studio mai mare */
+.preview{padding:20px 16px;justify-content:flex-start}
+.preview svg{width:100%;max-width:660px;max-height:660px;height:auto}
+@media(max-width:640px){.preview svg{max-width:100%;max-height:520px}}
