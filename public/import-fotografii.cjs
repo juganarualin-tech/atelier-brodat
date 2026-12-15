@@ -64,8 +64,23 @@ async function one(id,item){
  const dest=path.join(root,item.file);try{if(png(await fs.readFile(dest))){console.log('LOCAL OK: '+id);return true;}}catch{}
  try{
  const url=new URL(item.url);if(url.protocol!=='https:'||url.hostname!=='atelierbrodat.ro'||!url.pathname.startsWith('/wp-content/uploads/'))throw Error('Sursă nepermisă');
- const r=await fetch(url,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'AtelierBrodat-Catalog-Import/3.4.1','Accept':'image/png,image/*'},redirect:'follow'});
- if(!r.ok)throw Error('HTTP '+r.status);const end=new URL(r.url);if(end.hostname!==url.hostname)throw Error('Redirecționare externă');
+ const attempts=[
+  {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36','Accept':'image/avif,image/webp,image/png,image/*;q=0.8','Referer':'https://atelierbrodat.ro/'},
+  {'User-Agent':'AtelierBrodat-Catalog-Import/3.4.1','Accept':'*/*','Referer':'https://atelierbrodat.ro/'},
+  {'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15','Accept':'image/png,image/*;q=0.8','Referer':'https://atelierbrodat.ro/'}
+ ];
+ let r=null,lastError=null;
+ for(let i=0;i<attempts.length;i++){
+  try{
+   const candidate=await fetch(url,{signal:AbortSignal.timeout(30000),headers:attempts[i],redirect:'follow'});
+   if(candidate.ok){r=candidate;break;}
+   lastError=Error('HTTP '+candidate.status);
+   try{await candidate.body?.cancel();}catch{}
+  }catch(e){lastError=e;}
+  if(i<attempts.length-1)await new Promise(resolve=>setTimeout(resolve,1500*(i+1)));
+ }
+ if(!r)throw lastError||Error('Descărcare eșuată');
+ const end=new URL(r.url);if(end.hostname!==url.hostname)throw Error('Redirecționare externă');
  const b=Buffer.from(await r.arrayBuffer());if(!png(b)||b.length>15*1024*1024)throw Error('Imagine PNG invalidă sau prea mare');
  await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,b);console.log('DESCĂRCAT: '+id);return true;
  }catch(e){console.warn('INDISPONIBIL: '+id+' — '+e.message);return false;}
