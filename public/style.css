@@ -302,3 +302,9 @@ body[data-page=despre] .inner-split .actions{justify-content:center;margin-top:2
 body[data-page=despre] .atelier-gallery{max-width:1100px;margin:44px auto 0}
 @media(max-width:900px){body[data-page=despre] .atelier-gallery{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){body[data-page=despre] .atelier-gallery{grid-template-columns:1fr}body[data-page=despre] .inner-page{padding-top:22px}}
+
+/* Poze complete, necropate, centrate */
+.atelier-gallery img{object-fit:contain;object-position:center;background:#faf8f5;height:230px;aspect-ratio:auto}
+.service-figure img{object-fit:contain;object-position:center}
+body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;background:#faf8f5}
+@media(max-width:640px){.atelier-gallery img{height:200px}}
