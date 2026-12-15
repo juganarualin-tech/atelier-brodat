@@ -147,3 +147,16 @@ footer a.anpc-link{display:inline-block;margin:0;font-weight:700}
 body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 .map-embed iframe{height:280px}
 }
+
+/* Secțiuni noi homepage — centrate */
+#despre-atelier .text-block{margin:0 auto;text-align:center}
+#despre-atelier .text-block .lead{margin-left:auto;margin-right:auto}
+#despre-atelier .text-block ul{list-style:none;padding:0}
+#despre-atelier .steps{text-align:center}
+#despre-atelier .steps p{max-width:260px;margin-left:auto;margin-right:auto}
+#faq{grid-template-columns:1fr;justify-items:center;text-align:center}
+#faq>div{width:100%;max-width:860px}
+#faq .muted{max-width:620px;margin-left:auto;margin-right:auto}
+#faq details{text-align:center}
+#faq details summary{list-style-position:inside}
+#faq details p{max-width:760px;margin-left:auto;margin-right:auto}
