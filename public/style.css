@@ -375,3 +375,7 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .stitch-needle{width:17px;height:17px;background:radial-gradient(circle at 35% 35%,#ffe9a8,#c99845 60%,#976415);
  box-shadow:0 0 0 4px #f3ca6777,0 2px 8px #97641566}
 @media(max-width:900px){.stitch-thread{left:8px;width:4px;opacity:.95}}
+
+/* Animații eliminate la cererea proprietarului */
+.stitch-thread{display:none!important}
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
