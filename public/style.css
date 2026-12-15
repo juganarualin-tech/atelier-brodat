@@ -334,3 +334,8 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .business-grid{max-width:1120px;margin:0 auto;gap:64px;grid-template-columns:1fr 1fr}
 .business .shell{max-width:1120px}
 }
+
+/* Business: punctele 01-03 centrate pe liniile lor */
+.business-list article{justify-content:center;text-align:center}
+.business-list article>div{text-align:center}
+.business-list p{margin-left:auto;margin-right:auto}
