@@ -346,3 +346,9 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 /* Distanță mai mică între pași și FAQ */
 #faq{padding-top:26px}
 .section:has(+#faq){padding-bottom:26px}
+
+/* Butoane hero pe mobil — înălțime normală */
+@media(max-width:640px){
+.hero .actions{align-items:stretch}
+.hero .actions .btn{min-height:56px;height:auto;flex:none}
+}
