@@ -129,7 +129,8 @@ body{background:linear-gradient(180deg,#fff 0%,#fffbf3 760px,#fffbf3 100%)}
 .whatsapp-floating svg{width:30px;height:30px;fill:currentColor}
 .mobile-action-bar{display:none}
 .footer-trust{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
-footer a.sal-badge{display:flex;flex-direction:column;justify-content:center;width:250px;height:50px;margin:0;padding:4px 14px;background:#fff;color:#17130f;border-radius:6px}
+footer a.sal-badge{display:block;width:250px;max-width:100%;margin:0;padding:0;background:transparent;border-radius:6px}
+footer a.sal-badge img{display:block;width:250px;max-width:100%;height:auto;border-radius:6px}
 footer a.sal-badge:hover{text-decoration:none;box-shadow:0 0 0 2px #c18a2a}
 .sal-badge strong{font-size:15px;letter-spacing:.4px;line-height:1.1}
 .sal-badge span{font-size:10.5px;color:#65594a;line-height:1.15}
