@@ -93,3 +93,54 @@ $('#menu').addEventListener('click',()=>{const open=$('#navlinks').classList.tog
 // Play automatically only for users who have not requested reduced motion. Controls remain available.
 const atelierVideo=document.getElementById('atelierVideo');
 if(atelierVideo){atelierVideo.muted=true;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){atelierVideo.play().catch(()=>{});}}
+
+/* Animații la scroll cu ață de broderie */
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const thread=document.createElement('div');thread.className='stitch-thread';thread.setAttribute('aria-hidden','true');
+ thread.innerHTML='<span class="stitch-needle"></span>';document.body.appendChild(thread);
+ const onScroll=()=>{const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
+  thread.style.setProperty('--p',p.toFixed(4));};
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const els=document.querySelectorAll('main section, .product, .service, .steps article, #faq details, .atelier-gallery figure');
+ els.forEach(e=>e.classList.add('reveal'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+ els.forEach(e=>io.observe(e));
+})();
+
+/* Trimitere automată a cererii de ofertă pe e-mail, cu logo atașat */
+(function(){
+ const form=document.getElementById('quoteForm');if(!form)return;
+ const status=document.getElementById('quoteStatus');
+ const getStored=()=>new Promise(res=>{try{const r=indexedDB.open('ab-studio-local',1);
+  r.onerror=()=>res(null);r.onsuccess=()=>{const db=r.result;
+   const req=db.transaction('draft','readonly').objectStore('draft').get('logo');
+   req.onsuccess=()=>{db.close();res(req.result||null);};req.onerror=()=>{db.close();res(null);};};}catch{res(null);}});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();e.stopImmediatePropagation();
+  if(!form.reportValidity())return;
+  const btn=form.querySelector('button[type=submit]');const old=btn.textContent;
+  btn.disabled=true;btn.textContent='Se trimite…';status.textContent='Trimitem cererea…';
+  try{
+   const d=new FormData(form);
+   const data=new FormData();
+   data.append('Nume / companie',d.get('name'));data.append('E-mail',d.get('email'));
+   data.append('Telefon',d.get('phone')||'–');
+   data.append('Produs',form.elements.product.selectedOptions[0]?.textContent||d.get('product'));
+   data.append('Tehnică',d.get('technique'));data.append('Cantitate',d.get('quantity'));
+   data.append('Detalii',d.get('details')||'–');
+   data.append('_subject','Cerere ofertă Atelier Brodat');data.append('_template','table');
+   data.append('_replyto',d.get('email'));
+   let file=document.getElementById('quoteLogo')?.files[0]||await getStored();
+   if(file&&file.size<=5*1024*1024)data.append('attachment',file,file.name||'logo');
+   const r=await fetch('https://formsubmit.co/ajax/contact@atelierbrodat.ro',{method:'POST',body:data,headers:{Accept:'application/json'}});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&(j.success==='true'||j.success===true)){
+    status.textContent='Cererea a fost trimisă! Te contactăm în cel mai scurt timp cu oferta.';
+    form.reset();
+   }else throw new Error(j.message||'send failed');
+  }catch(err){
+   status.textContent='Trimiterea automată nu a reușit. Folosește butonul „Descarcă cererea cu atașament (.eml)” sau scrie-ne la contact@atelierbrodat.ro.';
+  }finally{btn.disabled=false;btn.textContent=old;}
+ },true);
+})();
