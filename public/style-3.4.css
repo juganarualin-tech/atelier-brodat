@@ -328,3 +328,9 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 @media(max-width:640px){.preview svg{max-width:100%;max-height:460px}}
 
 .service-image img{mix-blend-mode:normal}
+
+/* Secțiunea Business centrată pe desktop */
+@media(min-width:901px){
+.business-grid{max-width:1120px;margin:0 auto;gap:64px;grid-template-columns:1fr 1fr}
+.business .shell{max-width:1120px}
+}
