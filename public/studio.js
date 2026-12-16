@@ -10,7 +10,7 @@ const configs={
  sweater:[['Bumbac','Bumbac / poliester','Fleece','Recomandare atelier'],apparel,['Piept – central','Piept – stânga','Spate','Mânecă']],
  jacket:[['Softshell','Poliester','Bumbac / poliester','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate','Mânecă']],
  vest:[['Softshell','Poliester','Bumbac / poliester','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate']],
- cap:[['Bumbac','Poliester','Bumbac / poliester','Recomandare atelier'],['Reglabilă','S/M','L/XL','La cerere'],['Față – central','Lateral','Spate']],
+ capkid:[['Twill periat 100% bumbac','Recomandare atelier'],['Universală'],['Față – central','Lateral','Spate']],cap:[['Bumbac','Poliester','Bumbac / poliester','Recomandare atelier'],['Reglabilă','S/M','L/XL','La cerere'],['Față – central','Lateral','Spate']],
  patch:[['Twill','Fetru','Poliester','Recomandare atelier'],['5 cm','7 cm','10 cm','Dimensiune la cerere'],['Centru']],
  bag:[['Bumbac','Poliester','Recomandare atelier'],['Mică','Medie','Mare','La cerere'],['Față – central','Verso']],
  towel:[['Bumbac','Frotir','Microfibră','Recomandare atelier'],['30 × 50 cm','50 × 100 cm','70 × 140 cm','La cerere'],['Centru','Colț']],
