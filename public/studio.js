@@ -14,6 +14,7 @@ const configs={
  patch:[['Twill','Fetru','Poliester','Recomandare atelier'],['5 cm','7 cm','10 cm','Dimensiune la cerere'],['Centru']],
  bag:[['Bumbac','Poliester','Recomandare atelier'],['Mică','Medie','Mare','La cerere'],['Față – central','Verso']],
  towel:[['Bumbac','Frotir','Microfibră','Recomandare atelier'],['30 × 50 cm','50 × 100 cm','70 × 140 cm','La cerere'],['Centru','Colț']],
+ schoolpatch:[['Twill','Fetru','Poliester','Recomandare atelier'],['5 cm','7 cm','10 cm','Dimensiune la cerere'],['Centru']],
  beanie:[['Acril','Bumbac / acril','Recomandare atelier'],['Universală','La cerere'],['Față – central']]
 };
 const setOptions=(node,values)=>node.replaceChildren(...values.map(v=>new Option(v,v)));
