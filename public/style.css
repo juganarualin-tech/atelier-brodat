@@ -395,3 +395,7 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .business-list article>div{text-align:left;align-self:center}
 .business-list article p{margin-left:0}
 @media(max-width:640px){.business-list article{grid-template-columns:48px minmax(0,1fr);column-gap:16px}}
+
+/* Buton Continuă la ofertă mai mic, centrat */
+#useMock{width:auto!important;min-width:240px;max-width:100%;padding:14px 34px!important;justify-content:center}
+@media(max-width:640px){#useMock{min-width:200px;padding:13px 26px!important}}
