@@ -13,7 +13,8 @@ const configs={
  cap:[['Bumbac','Poliester','Bumbac / poliester','Recomandare atelier'],['Reglabilă','S/M','L/XL','La cerere'],['Față – central','Lateral','Spate']],
  patch:[['Twill','Fetru','Poliester','Recomandare atelier'],['5 cm','7 cm','10 cm','Dimensiune la cerere'],['Centru']],
  bag:[['Bumbac','Poliester','Recomandare atelier'],['Mică','Medie','Mare','La cerere'],['Față – central','Verso']],
- towel:[['Bumbac','Frotir','Microfibră','Recomandare atelier'],['30 × 50 cm','50 × 100 cm','70 × 140 cm','La cerere'],['Centru','Colț']]
+ towel:[['Bumbac','Frotir','Microfibră','Recomandare atelier'],['30 × 50 cm','50 × 100 cm','70 × 140 cm','La cerere'],['Centru','Colț']],
+ beanie:[['Acril','Bumbac / acril','Recomandare atelier'],['Universală','La cerere'],['Față – central']]
 };
 const setOptions=(node,values)=>node.replaceChildren(...values.map(v=>new Option(v,v)));
 // IndexedDB stores the optional file locally during the transition to the quote page.
@@ -27,7 +28,7 @@ if($('#mockProduct')){
  const updateFields=()=>{const [m,s,p]=configs[product.value];setOptions($('#mockMaterial'),m);setOptions($('#mockSize'),s);const preferredSize={cap:'Reglabilă',patch:'7 cm',bag:'Medie',towel:'50 × 100 cm'}[product.value]||'M';if(s.includes(preferredSize))$('#mockSize').value=preferredSize;setOptions($('#mockPosition'),p);const tech=$('#mockTechnique');const previous=tech.value;setOptions(tech,categories.find(c=>c.id===product.value).only?['Broderie','Am nevoie de recomandare']:['Broderie','Serigrafie','Am nevoie de recomandare']);if([...tech.options].some(o=>o.value===previous))tech.value=previous;mock()};
  if(configs[q.get('model')])product.value=q.get('model');updateFields();if([...$('#mockTechnique').options].some(o=>o.value===q.get('tehnica')))$('#mockTechnique').value=q.get('tehnica');product.addEventListener('change',updateFields);
  window.positionArtwork=()=>{const t=product.value,p=$('#mockPosition').value;let x=180,y=160,w=74,h=62,fs=13;
- if(t==='cap'){y=143;w=55;h=40;fs=10;}else if(t==='patch'){y=162;w=66;h=54;}else if(t==='bag'){y=195;}else if(t==='towel'){y=165;}
+ if(t==='cap'){y=143;w=55;h=40;fs=10;}else if(t==='patch'){y=162;w=66;h=54;}else if(t==='bag'){y=195;}else if(t==='towel'){y=165;}else if(t==='beanie'){y=205;w=70;h=36;fs=11;}
  if(p==='Piept – stânga'){x=215;y=128;w=42;h=36;fs=9;}else if(p==='Mânecă'){x=263;y=130;w=35;h=30;fs=8;}else if(p==='Colț'){x=228;y=242;w=36;h=32;fs=9;}else if(p==='Lateral'){x=235;w=42;h=32;}
  const img=$('#logoPreview'),txt=$('#textPreview');img.setAttribute('x',x-w/2);img.setAttribute('y',y-h/2-(logoData&&$('#customText').value?10:0));img.setAttribute('width',w);img.setAttribute('height',h);txt.setAttribute('x',x);txt.setAttribute('y',logoData?y+h/2+8:y+4);txt.setAttribute('font-size',fs);const label=$('#positionHint');if(label)label.textContent=['Spate','Verso'].includes(p)?'Poziție: '+p+' (aplicat pe spatele produsului)':'Poziție: '+p;};
  const hint=document.createElement('small');hint.id='positionHint';$('.preview').append(hint);$('#mockPosition').addEventListener('change',mock);$('#customGarmentColor').addEventListener('input',e=>{color=e.target.value;mock()});$('#swatches').addEventListener('click',()=>{$('#customGarmentColor').value=color});
