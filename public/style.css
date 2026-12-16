@@ -403,3 +403,10 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 
 /* Fără dunga aurie sub butonul Trimite-ne desenul */
 .ab-button{box-shadow:none!important;border-bottom:none!important}
+
+/* Carusel ecusoane cu săgeți */
+.ecuson-carousel{position:relative}
+.ecuson-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid #e3d3ae;background:rgba(255,252,245,.94);color:#7a5510;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(90,65,20,.18);display:flex;align-items:center;justify-content:center}
+.ecuson-arrow:hover{background:#f3d27a}
+.ecuson-prev{left:10px}.ecuson-next{right:10px}
+.preview{position:relative}

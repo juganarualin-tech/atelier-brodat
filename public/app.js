@@ -76,7 +76,7 @@ function studioPhotoNotice(text){const note=$('.preview-note');if(note)note.hidd
 function studioPhotoGarment(id){const g=$('#garment');if(studioLastProduct!==id){studioLastProduct=id;studioOriginalColor=studioOriginalColors[id]||color;color=studioOriginalColor;const input=$('#customGarmentColor');if(input)input.value=color;studioPhotoKey='';}
  const entry=studioGetPhoto(id),original=color.toLowerCase()===studioOriginalColor.toLowerCase();const rear=['Spate','Verso'].includes($('#mockPosition')?.value);const key=[id,color,entry.status,rear].join('|');
  if(entry.status==='failed'||entry.status==='loading'){if(studioPhotoKey!==key)g.innerHTML=shape(id,color);studioPhotoKey=key;studioPhotoNotice(rear?'Poziție spate: logo-ul/textul se aplică pe spatele produsului; previzualizarea rămâne pe fotografia produsului.':entry.status==='loading'?'Se încarcă fotografia din catalog…':'Fotografia nu este disponibilă; se afișează macheta de rezervă.');return;}
- if(studioPhotoKey!==key){const img=document.createElementNS(studioNS,'image');img.setAttribute('id','studioProductPhoto');img.setAttribute('x','25');img.setAttribute('y','15');img.setAttribute('width','310');img.setAttribute('height','290');img.setAttribute('preserveAspectRatio','xMidYMid meet');img.setAttribute('href',entry.status==='remote'?entry.url:(!original&&entry.tintable&&id!=='beanie'?studioTint(entry,color):entry.original));img.addEventListener('error',()=>{if(g.contains(img)){g.innerHTML=shape(id,color);studioPhotoNotice('Fotografia nu a putut fi afișată; se folosește macheta de rezervă.');}});g.replaceChildren(img);studioPhotoKey=key;}
+ if(studioPhotoKey!==key){const img=document.createElementNS(studioNS,'image');img.setAttribute('id','studioProductPhoto');img.setAttribute('x','25');img.setAttribute('y','15');img.setAttribute('width','310');img.setAttribute('height','290');img.setAttribute('preserveAspectRatio','xMidYMid meet');img.setAttribute('href',id==='patch'&&window.ecusonStudioIndex>0?ecusonImages[window.ecusonStudioIndex]:entry.status==='remote'?entry.url:(!original&&entry.tintable&&id!=='beanie'?studioTint(entry,color):entry.original));img.addEventListener('error',()=>{if(g.contains(img)){g.innerHTML=shape(id,color);studioPhotoNotice('Fotografia nu a putut fi afișată; se folosește macheta de rezervă.');}});g.replaceChildren(img);studioPhotoKey=key;}
  studioPhotoNotice(id==='beanie'&&!original?'Fotografia rămâne albă; culoarea selectată se transmite în ofertă.':original?'Fotografie reprezentativă din catalog. Personalizarea este orientativă.':entry.status==='ready'&&entry.tintable?'Fotografie recolorată digital. Nuanța și poziția sunt orientative.':'Fotografie originală; culoarea selectată se transmite în ofertă, dar nu poate fi simulată pentru această imagine.');
 }
 
@@ -145,3 +145,17 @@ if(atelierVideo){atelierVideo.muted=true;if(!window.matchMedia('(prefers-reduced
   }finally{btn.disabled=false;btn.textContent=old;}
  },true);
 })();
+
+// Carusel ecusoane (galerie + Studio)
+const ecusonImages=['assets/atelier/ecuson-backstreet.svg','assets/atelier/ecuson-scoala-1.svg','assets/atelier/ecuson-scoala-2.svg','assets/atelier/ecuson-scoala-3.svg'];
+let ecusonIndex=0;
+document.querySelectorAll('[data-ecuson]').forEach(b=>b.addEventListener('click',()=>{ecusonIndex=(ecusonIndex+Number(b.dataset.ecuson)+ecusonImages.length)%ecusonImages.length;const img=document.querySelector('#ecusonImg');if(img)img.src=ecusonImages[ecusonIndex];}));
+
+// Săgeți ecusoane în Studio
+window.ecusonStudioIndex=0;
+(function(){const prev=document.querySelector('.preview');const sel=document.querySelector('#mockProduct');if(!prev||!sel)return;
+const mk=(dir,cls,label)=>{const b=document.createElement('button');b.type='button';b.className='ecuson-arrow '+cls;b.textContent=dir<0?'‹':'›';b.setAttribute('aria-label',label);b.style.display='none';
+b.addEventListener('click',()=>{window.ecusonStudioIndex=(window.ecusonStudioIndex+dir+ecusonImages.length+1)%(ecusonImages.length+1);studioPhotoKey='';mock();});prev.append(b);return b;};
+const arrows=[mk(-1,'ecuson-prev','Ecusonul anterior'),mk(1,'ecuson-next','Ecusonul următor')];
+const sync=()=>arrows.forEach(b=>b.style.display=sel.value==='patch'?'flex':'none');
+sel.addEventListener('change',sync);sync();})();
