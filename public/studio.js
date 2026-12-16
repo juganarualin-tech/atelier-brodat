@@ -4,7 +4,7 @@ const q=new URLSearchParams(location.search);
 const apparel=['XS','S','M','L','XL','2XL','3XL','4XL','Altă mărime / la cerere'];
 const configs={
  tee:[['Bumbac','Bumbac / poliester','Poliester','Recomandare atelier'],apparel,['Piept – central','Piept – stânga','Spate','Mânecă']],
- polo:[['Bumbac piqué','Bumbac / poliester','Poliester','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate','Mânecă']],
+ polo:[['Piqué 65% bumbac / 35% poliester','Recomandare atelier'],apparel.slice(1),['Piept – stânga','Piept – central','Spate','Mânecă']],
  hoodie:[['Bumbac','Bumbac / poliester','Fleece','Recomandare atelier'],apparel,['Piept – central','Piept – stânga','Spate','Mânecă']],
  shirt:[['Bumbac','Bumbac / poliester','Poplin','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate','Mânecă']],
  sweater:[['Bumbac','Bumbac / poliester','Fleece','Recomandare atelier'],apparel,['Piept – central','Piept – stânga','Spate','Mânecă']],
