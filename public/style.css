@@ -411,3 +411,4 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .ecuson-prev{left:10px}.ecuson-next{right:10px}
 .preview{position:relative}
 @media(max-width:640px){#priceBadge{top:8px!important;right:8px!important;padding:5px 8px!important;border-radius:9px!important}#priceValue{font-size:14px!important}#priceBadge div:last-child{font-size:8.5px!important}}
+@media(max-width:640px){#priceBadge{position:static!important;margin:0 auto 10px!important;transform:none!important}}
