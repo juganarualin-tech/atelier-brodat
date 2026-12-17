@@ -425,3 +425,5 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .atelier-gallery figure{display:flex;flex-direction:column}.atelier-gallery figure img{aspect-ratio:4/3!important;object-fit:cover!important;object-position:center!important;width:100%!important;height:auto!important;flex:none}.ecuson-carousel img{object-fit:contain!important;background:#f7efe0}
 
 .ecuson-carousel img{object-fit:contain!important;padding:14px;box-sizing:border-box;background:#f7efe0}
+
+.ecuson-carousel img{object-fit:contain!important;padding:34px!important;box-sizing:border-box;background:#f7efe0}
