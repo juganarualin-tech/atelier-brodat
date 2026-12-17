@@ -441,3 +441,6 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .inner-split .service-figure img{object-fit:contain!important;background:#f3ead9;aspect-ratio:4/3;width:100%!important;height:auto!important}
 
 .inner-split .service-figure img{object-fit:cover!important;object-position:center 30%!important;aspect-ratio:4/3;width:100%!important;height:auto!important}
+
+.inner-split{align-items:start!important}.inner-split>div:first-child{margin-top:-18px}
+@media(max-width:760px){.inner-split>div:first-child{margin-top:0}}
