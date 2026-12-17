@@ -439,3 +439,5 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .inner-split .service-figure{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}.inner-split .service-figure img{width:100%!important;max-width:100%!important;height:auto!important;display:block;object-fit:cover}
 
 .inner-split .service-figure img{object-fit:contain!important;background:#f3ead9;aspect-ratio:4/3;width:100%!important;height:auto!important}
+
+.inner-split .service-figure img{object-fit:cover!important;object-position:center 30%!important;aspect-ratio:4/3;width:100%!important;height:auto!important}
