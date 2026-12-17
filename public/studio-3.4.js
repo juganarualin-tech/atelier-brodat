@@ -12,7 +12,7 @@ const configs={
  vestm:[['Softshell 96% poliester / 4% elastan','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate']],vestw:[['Softshell 96% poliester / 4% elastan','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate']],
  caprap:[['Twill 100% bumbac','Recomandare atelier'],['Universală'],['Față – central','Lateral','Spate']],capkid:[['Twill periat 100% bumbac','Recomandare atelier'],['Universală'],['Față – central','Lateral','Spate']],cap:[['Bumbac','Poliester','Bumbac / poliester','Recomandare atelier'],['Reglabilă','S/M','L/XL','La cerere'],['Față – central','Lateral','Spate']],
  patch:[['Twill','Fetru','Poliester','Recomandare atelier'],['5 cm','7 cm','10 cm','Dimensiune la cerere'],['Centru']],
- bag:[['Bumbac','Poliester','Recomandare atelier'],['Mică','Medie','Mare','La cerere'],['Față – central','Verso']],
+ carry:[['Bumbac 100%','Recomandare atelier'],['43 x 43 x 12 cm'],['Centru','Față – central']],handy:[['Bumbac 100%','Recomandare atelier'],['42 x 38 cm'],['Centru','Față – central']],bag:[['Bumbac','Poliester','Recomandare atelier'],['Mică','Medie','Mare','La cerere'],['Față – central','Verso']],
  towel:[['Bumbac','Frotir','Microfibră','Recomandare atelier'],['30 × 50 cm','50 × 100 cm','70 × 140 cm','La cerere'],['Centru','Colț']],
  schoolpatch:[['Twill','Fetru','Poliester','Recomandare atelier'],['5 cm','7 cm','10 cm','Dimensiune la cerere'],['Centru']],
  tunic:[['Bumbac / poliester','Poliester','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate','Mânecă']],
