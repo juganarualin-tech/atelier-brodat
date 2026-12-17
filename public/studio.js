@@ -9,7 +9,7 @@ const configs={
  shirtw:[['Poplin 100% bumbac','Recomandare atelier'],['XS','S','M','L','XL','2XL'],['Piept – stânga','Piept – central','Spate','Mânecă']],shirt:[['Bumbac','Bumbac / poliester','Poplin','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate','Mânecă']],
  sweater:[['Bumbac','Bumbac / poliester','Fleece','Recomandare atelier'],apparel,['Piept – central','Piept – stânga','Spate','Mânecă']],
  jacketw:[['Fleece 100% poliester','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate','Mânecă']],jacket:[['Softshell','Poliester','Bumbac / poliester','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate','Mânecă']],
- vest:[['Softshell','Poliester','Bumbac / poliester','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate']],
+ vestm:[['Softshell 96% poliester / 4% elastan','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate']],vestw:[['Softshell 96% poliester / 4% elastan','Recomandare atelier'],apparel,['Piept – stânga','Piept – central','Spate']],
  caprap:[['Twill 100% bumbac','Recomandare atelier'],['Universală'],['Față – central','Lateral','Spate']],capkid:[['Twill periat 100% bumbac','Recomandare atelier'],['Universală'],['Față – central','Lateral','Spate']],cap:[['Bumbac','Poliester','Bumbac / poliester','Recomandare atelier'],['Reglabilă','S/M','L/XL','La cerere'],['Față – central','Lateral','Spate']],
  patch:[['Twill','Fetru','Poliester','Recomandare atelier'],['5 cm','7 cm','10 cm','Dimensiune la cerere'],['Centru']],
  bag:[['Bumbac','Poliester','Recomandare atelier'],['Mică','Medie','Mare','La cerere'],['Față – central','Verso']],
