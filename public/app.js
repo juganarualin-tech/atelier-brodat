@@ -149,7 +149,7 @@ if(atelierVideo){atelierVideo.muted=true;if(!window.matchMedia('(prefers-reduced
 })();
 
 // Carusel ecusoane (galerie + Studio)
-const ecusonImages=['assets/atelier/ecuson-backstreet.svg','assets/atelier/ecuson-scoala-1.svg','assets/atelier/ecuson-scoala-2.svg','assets/atelier/ecuson-asachi-cream.svg'];
+const ecusonImages=['assets/atelier/ecuson-backstreet.svg','assets/atelier/ecuson-scoala-1.svg','assets/atelier/ecuson-scoala-2.svg','assets/atelier/ecuson-asachi-cream2.svg'];
 let ecusonIndex=0;
 document.querySelectorAll('[data-ecuson]').forEach(b=>b.addEventListener('click',()=>{ecusonIndex=(ecusonIndex+Number(b.dataset.ecuson)+ecusonImages.length)%ecusonImages.length;const img=document.querySelector('#ecusonImg');if(img)img.src=ecusonImages[ecusonIndex];}));
 
