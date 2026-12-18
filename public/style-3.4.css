@@ -444,3 +444,8 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 
 .inner-split{align-items:start!important}.inner-split>div:first-child{margin-top:-18px}
 @media(max-width:760px){.inner-split>div:first-child{margin-top:0}}
+
+.hero{align-items:start}
+.hero-video-panel{margin-top:40px}
+@media(max-width:900px){.hero-video-panel{margin-top:14px}}
+@media(max-width:640px){.hero-video-panel{margin-top:8px}}
