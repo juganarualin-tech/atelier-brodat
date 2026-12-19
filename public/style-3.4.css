@@ -478,3 +478,8 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .mobile-action-bar a.mab-whatsapp{width:50px;height:50px;min-height:50px}
 .mobile-action-bar a.mab-whatsapp::before{width:27px;height:27px;margin:auto;align-self:center;justify-self:center}
 @media(max-width:640px){.mobile-action-bar a.mab-whatsapp{width:48px;height:48px;min-height:48px}.mobile-action-bar a.mab-whatsapp::before{width:26px;height:26px}}
+
+/* WhatsApp: fara margini albe exterior, logo centrat */
+.mobile-action-bar a.mab-whatsapp{border:0!important;outline:0!important;box-shadow:0 10px 26px rgba(0,0,0,.28);display:grid!important;place-items:center;padding:0}
+.mobile-action-bar a.mab-whatsapp::before{margin:0;align-self:center;justify-self:center}
+.mobile-action-bar a.mab-whatsapp:hover{box-shadow:0 14px 32px rgba(0,0,0,.32)}
