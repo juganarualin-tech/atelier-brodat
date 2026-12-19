@@ -473,3 +473,8 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 /* Buton WhatsApp incadrat frumos */
 .mobile-action-bar a.mab-whatsapp{border:3px solid #fff!important;outline:1px solid rgba(18,140,74,.35);outline-offset:2px;box-shadow:0 12px 30px rgba(0,0,0,.32),0 0 0 6px rgba(37,211,102,.16);transition:transform .2s ease,box-shadow .2s ease}
 .mobile-action-bar a.mab-whatsapp:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 36px rgba(0,0,0,.36),0 0 0 8px rgba(37,211,102,.20)}
+
+/* Buton WhatsApp mai mic, logo centrat */
+.mobile-action-bar a.mab-whatsapp{width:50px;height:50px;min-height:50px}
+.mobile-action-bar a.mab-whatsapp::before{width:27px;height:27px;margin:auto;align-self:center;justify-self:center}
+@media(max-width:640px){.mobile-action-bar a.mab-whatsapp{width:48px;height:48px;min-height:48px}.mobile-action-bar a.mab-whatsapp::before{width:26px;height:26px}}
