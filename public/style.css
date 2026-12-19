@@ -486,3 +486,4 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 .mobile-action-bar a.mab-whatsapp::before{transform:translateY(3px)}
 .mobile-action-bar a.mab-whatsapp::before{transform:translateY(5.5px)}
 .mobile-action-bar a.mab-whatsapp::before{transform:translateY(8px)!important}
+.mobile-action-bar a.mab-whatsapp::before{transform:translateY(5.5px)!important}
