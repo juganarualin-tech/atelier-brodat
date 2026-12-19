@@ -452,3 +452,12 @@ body[data-page=despre] .service-figure img{object-fit:contain;max-height:560px;b
 
 .atelier-gallery figure.ecuson-carousel img{background:#ffffff!important}
 .preview{background:#ffffff!important}
+
+/* Butoane rotunde jos, desktop + mobil */
+.mobile-action-bar{display:flex!important;gap:10px;justify-content:center;align-items:center;position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;background:transparent;box-shadow:none;padding:0;width:max-content;max-width:96vw}
+.mobile-action-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;color:#fff;font-size:14px;font-weight:800;text-align:center;border:0!important;background:#17130f;box-shadow:0 8px 24px rgba(0,0,0,.28);white-space:nowrap}
+.mobile-action-bar a.mab-whatsapp{background:#128c4a}
+.mobile-action-bar a:last-child{background:#8e5e13}
+.mobile-action-bar a:hover{text-decoration:none;transform:translateY(-2px)}
+.whatsapp-floating,.floating{display:none!important}
+@media(max-width:640px){.mobile-action-bar{gap:8px;bottom:calc(12px + env(safe-area-inset-bottom))}.mobile-action-bar a{min-height:46px;padding:11px 16px;font-size:13px}}
