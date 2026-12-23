@@ -65,7 +65,7 @@ function studioPhotoPixels(img){
  // Transparent product cutouts can be recolored. For opaque images remove only nearly white edge-connected background.
  let transparent=0;for(let i=3;i<p.length;i+=4)if(p[i]<32)transparent++;
  if(transparent< w*h*.015){const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let a=0,b=0;const add=n=>{if(n<0||n>=seen.length||seen[n])return;seen[n]=1;const i=n*4;if(p[i]>=248&&p[i+1]>=248&&p[i+2]>=248&&p[i+3]>=240)queue[b++]=n;};for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1);}while(a<b){const n=queue[a++],x=n%w;p[n*4+3]=0;if(x>0)add(n-1);if(x<w-1)add(n+1);add(n-w);add(n+w);}transparent+=b;}
- let l=w,r=-1,t=h,b=-1;const hist=new Uint32Array(256);let count=0; let l=w,r=-1,t=h,b=-1;const hist=new Uint32Array(256);let count=0;
+ let l=w,r=-1,t=h,b=-1;const hist=new Uint32Array(256);let count=0;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(p[i+3]>24){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}if(p[i+3]>180){hist[Math.round(.2126*p[i]+.7152*p[i+1]+.0722*p[i+2])]++;count++;}}
  if(!count||r<l||b<t)throw Error('Imagine fără produs');
  let median=0,total=0;while(median<255&&(total+=hist[median])<count/2)median++;
